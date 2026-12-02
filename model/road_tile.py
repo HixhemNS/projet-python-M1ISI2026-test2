@@ -95,12 +95,17 @@ class RoadTile:
                 pygame.draw.lines(surface, (255, 140, 0), False, points, 5)
 
         elif self.type == "checkpoint": # ---- CHECKPOINT ----
-            self._draw_asphalt(surface, s, rng) # Dessine l'asphalte de base
-            step = s // 4 # Largeur d'une bande du damier (4 bandes noires et blanches sur toute la hauteur de la case)
-            for i in range(4): # Dessine les 4 bandes du damier, en alternant noir et blanc
-                color = (0, 170, 255) if i % 2 == 0 else (255, 215, 0) # Couleur bleu clair et jaune doré pour le damier du checkpoint
-                pygame.draw.rect(surface, color, (s // 2 - 3, i * step, 6, step)) # Dessine une bande verticale de 6 pixels de large au centre de la case, avec la couleur choisie
-
+            surface.fill((45, 130, 215))  # Remplit toute la case avec un fond bleu vif
+            for _ in range(s * s // 4):  # Ajoute un léger grain pour garder le style texturé du jeu
+                g = rng.randint(-15, 15)
+                surface.set_at((rng.randrange(s), rng.randrange(s)), (45 + g, 130 + g, 215 + g))
+            # Dessine une bordure jaune doré tout autour de la case
+            pygame.draw.rect(surface, (255, 215, 0), (0, 0, s, s), 4)
+            # Dessine la lettre "C" en blanc au centre de la case
+            font = pygame.font.SysFont("Arial", s // 2, bold=True)
+            label = font.render("C", True, (255, 255, 255))
+            surface.blit(label, label.get_rect(center=(s // 2, s // 2)))
+            
         elif self.type == "arrivee": # --- LIGNE D'ARRIVÉE ----
             self._draw_asphalt(surface, s, rng) # Dessine l'asphalte de base
             square = s // 4 # Largeur d'une case du damier (4 cases noires et blanches sur toute la largeur de la case)
